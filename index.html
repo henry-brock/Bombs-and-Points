@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bombs &amp; Points</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Bombs <span class="amp">&amp;</span> Points</h1>
+      <div class="hud">
+        <div class="stat"><span class="label">Level</span><output id="level">1</output></div>
+        <div class="stat"><span class="label">This round</span><output id="round-score">0</output></div>
+        <div class="stat"><span class="label">Banked</span><output id="total">0</output></div>
+      </div>
+    </header>
+
+    <section class="board-wrap">
+      <div id="board" class="board" aria-label="Game board"></div>
+    </section>
+
+    <p id="message" class="message" aria-live="polite"></p>
+
+    <section class="controls">
+      <button id="mark-toggle" class="btn" aria-pressed="false" title="Toggle mark mode (M)">✎ Mark mode</button>
+      <div id="mark-picker" class="mark-picker" hidden>
+        <button class="mark-btn selected" data-mark="B" title="Bomb">💣</button>
+        <button class="mark-btn" data-mark="1" title="1">1</button>
+        <button class="mark-btn" data-mark="2" title="2">2</button>
+        <button class="mark-btn" data-mark="3" title="3">3</button>
+      </div>
+      <button id="cash-out" class="btn" title="Bank your points and end the round">Cash out</button>
+      <button id="next" class="btn primary" hidden>Next round →</button>
+    </section>
+
+    <details class="help">
+      <summary>How to play</summary>
+      <ul>
+        <li>Each tile hides a <b>1</b>, <b>2</b>, <b>3</b>, or a <b>bomb</b>.</li>
+        <li>The first safe tile you flip sets your round score. Each one after that <b>multiplies</b> it, so 1s are safe but don't add anything.</li>
+        <li>The clue at the end of each row and column shows the <b>sum</b> of its tiles and how many <b>bombs</b> it hides.</li>
+        <li>Flip every 2 and 3 to clear the round. Your points are banked and you go up a level.</li>
+        <li>Flip a bomb and you lose the round's points and drop a level. You can <b>cash out</b> at any time to keep what you have.</li>
+        <li><b>Mark mode</b> (or press <kbd>M</kbd>) lets you take notes on tiles. Right-click a tile to toggle a bomb mark.</li>
+      </ul>
+    </details>
+
+    <footer class="foot">
+      <span>Best round: <b id="best">0</b></span>
+      <span>Cleared: <b id="wins">0</b></span>
+      <span>Busted: <b id="losses">0</b></span>
+      <button id="reset" class="link">Reset progress</button>
+    </footer>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
